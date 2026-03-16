@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Intern Portfolio — Luxury</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0f0e0c;--bg2:#161410;--bg3:#1e1b16;--bg4:#252118;
+  --text:#f5f0e8;--muted:#9e9688;--light:#6b6660;
+  --gold:#c9a84c;--gold2:#e8c97a;--gold3:#f0dfa0;
+  --gold-dim:rgba(201,168,76,0.12);--gold-line:rgba(201,168,76,0.25);
+  --border:rgba(255,255,255,0.06);--border2:rgba(201,168,76,0.2);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Jost',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;font-weight:300;line-height:1.7}
+.page{max-width:860px;margin:0 auto;padding:0 2rem}
+nav{background:rgba(15,14,12,0.96);backdrop-filter:blur(12px);border-bottom:0.5px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--serif);font-size:19px;font-weight:300;color:var(--text);text-decoration:none;letter-spacing:0.06em}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:400;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.hero{padding:5rem 0 4rem;border-bottom:0.5px solid var(--border);display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;border:0.5px solid var(--gold-line);color:var(--gold);font-size:10px;font-weight:400;padding:5px 16px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:0.1em;text-transform:uppercase}
+.hero-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.hero-name{font-family:var(--serif);font-size:clamp(40px,6vw,70px);font-weight:300;line-height:1.05;margin-bottom:1rem;letter-spacing:-0.01em}
+.hero-name em{font-style:italic;color:var(--gold2)}
+.hero-sub{font-size:13px;color:var(--muted);line-height:1.9;max-width:400px;margin-bottom:2rem;font-weight:300}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:#0f0e0c;border:none;padding:11px 26px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:opacity 0.2s}
+.btn-primary:hover{opacity:0.85}
+.btn-ghost{background:none;color:var(--text);border:0.5px solid var(--border2);padding:11px 26px;font-family:var(--sans);font-size:11px;font-weight:300;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all 0.2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.hero-avatar{width:136px;height:136px;border-radius:50%;background:var(--bg3);border:0.5px solid var(--gold-line);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:40px;font-weight:300;color:var(--gold);flex-shrink:0}
+.hero-stats{display:flex;gap:2.5rem;margin-top:2rem;padding-top:2rem;border-top:0.5px solid var(--border)}
+.hstat-val{font-family:var(--serif);font-size:26px;font-weight:300;color:var(--gold2)}
+.hstat-label{font-size:10px;color:var(--muted);margin-top:2px;letter-spacing:0.06em}
+section{padding:5rem 0;border-bottom:0.5px solid var(--border)}
+.sec-tag{font-size:9px;font-weight:400;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+.sec-title{font-family:var(--serif);font-size:clamp(28px,4vw,42px);font-weight:300;margin-bottom:2.5rem;line-height:1.1;color:var(--text)}
+.goal-box{background:var(--bg3);border:0.5px solid var(--gold-line);border-radius:4px;padding:2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
+.goal-quote{font-family:var(--serif);font-size:23px;font-weight:300;font-style:italic;line-height:1.5;color:var(--gold3)}
+.goal-details{font-size:13px;line-height:1.9;color:var(--muted)}
+.goal-label{font-size:9px;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;display:block}
+.goal-details p+p{margin-top:1.25rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.about-text{font-size:14px;color:var(--muted);line-height:1.9;font-weight:300}
+.about-text p+p{margin-top:1rem}
+.about-text strong{color:var(--text);font-weight:400}
+.edu-card{background:var(--bg2);border:0.5px solid var(--border);border-radius:4px;padding:1.75rem}
+.edu-card-top{border-bottom:0.5px solid var(--border);padding-bottom:1.25rem;margin-bottom:1.25rem}
+.edu-tag{font-size:9px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+.edu-degree{font-family:var(--serif);font-size:21px;font-weight:300;margin-bottom:0.25rem;color:var(--text)}
+.edu-uni{font-size:12px;color:var(--muted)}
+.edu-pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:var(--bg4);border:0.5px solid var(--border);color:var(--muted);font-size:10px;padding:4px 12px;border-radius:20px;letter-spacing:0.04em}
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border)}
+.proj-card{background:var(--bg2);padding:1.75rem;transition:background 0.2s}
+.proj-card:hover{background:var(--bg3)}
+.proj-card.wide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.proj-type{font-size:9px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.75rem}
+.proj-title{font-family:var(--serif);font-size:20px;font-weight:300;margin-bottom:0.5rem;line-height:1.25;color:var(--text)}
+.proj-card.wide .proj-title{font-size:28px}
+.proj-desc{font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:1rem;font-weight:300}
+.proj-tags{display:flex;flex-wrap:wrap;gap:6px}
+.proj-tag{background:var(--gold-dim);color:var(--gold);font-size:10px;font-weight:400;padding:3px 10px;border-radius:20px;letter-spacing:0.04em}
+.proj-outcome{font-size:11px;color:var(--gold);font-weight:400;margin-top:1rem;padding-top:1rem;border-top:0.5px solid var(--border);letter-spacing:0.04em}
+.skills-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.skill-group{background:var(--bg2);padding:1.5rem}
+.skill-group-title{font-size:9px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem}
+.skill-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.skill-row:last-child{border-bottom:none}
+.skill-row-name{font-size:13px;color:var(--text);font-weight:300}
+.skill-dots{display:flex;gap:4px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--bg4);border:0.5px solid var(--border)}
+.dot.filled{background:var(--gold);border-color:var(--gold)}
+.soft-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);margin-top:1px}
+.soft-card{background:var(--bg2);padding:1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:background 0.2s}
+.soft-card:hover{background:var(--bg3)}
+.soft-icon{width:32px;height:32px;border-radius:2px;border:0.5px solid var(--gold-line);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.soft-icon svg{width:14px;height:14px}
+.soft-title{font-size:13px;font-weight:400;color:var(--text);margin-bottom:3px}
+.soft-desc{font-size:12px;color:var(--muted);line-height:1.6;font-weight:300}
+.certs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.cert-card{background:var(--bg2);padding:1.5rem;transition:background 0.2s}
+.cert-card:hover{background:var(--bg3)}
+.cert-issuer-badge{font-size:9px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);border:0.5px solid var(--gold-line);display:inline-block;padding:3px 10px;border-radius:20px;margin-bottom:0.85rem}
+.cert-name{font-size:14px;font-weight:400;color:var(--text);margin-bottom:0.25rem;line-height:1.3}
+.cert-sub{font-size:11px;color:var(--muted);font-weight:300}
+.cert-year{font-size:10px;color:var(--light);margin-top:0.75rem;letter-spacing:0.06em}
+.contact-split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-intro{font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:2rem;font-weight:300}
+.contact-links{display:flex;flex-direction:column}
+.clink{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:0.5px solid var(--border);color:var(--text);text-decoration:none;font-size:12px;font-weight:300;transition:color 0.2s;letter-spacing:0.04em}
+.clink:hover{color:var(--gold)}
+.clink-arr{color:var(--light)}
+.cform{display:flex;flex-direction:column;gap:16px}
+.flabel{font-size:9px;font-weight:400;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;display:block}
+.finput,.ftextarea{width:100%;background:var(--bg2);border:0.5px solid var(--border);color:var(--text);padding:11px 14px;font-family:var(--sans);font-size:13px;font-weight:300;outline:none;border-radius:2px;transition:border-color 0.2s}
+.finput:focus,.ftextarea:focus{border-color:var(--gold-line)}
+.ftextarea{height:100px;resize:none}
+.fsend{background:var(--gold);color:#0f0e0c;border:none;padding:12px 26px;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;border-radius:2px;cursor:pointer;align-self:flex-start;transition:opacity 0.2s}
+.fsend:hover{opacity:0.85}
+footer{padding:2rem;text-align:center;font-size:10px;color:var(--light);letter-spacing:0.12em;text-transform:uppercase}
+@media(max-width:680px){
+  .hero{grid-template-columns:1fr}.hero-avatar{display:none}
+  .about-grid,.goal-box,.contact-split{grid-template-columns:1fr}
+  .projects-grid,.skills-cols,.certs-grid,.soft-grid{grid-template-columns:1fr}
+  .proj-card.wide{grid-column:span 1;grid-template-columns:1fr}
+  nav{padding:1rem}.nav-links{gap:1rem}
+  .page{padding:0 1rem}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="nav-logo">Your Name</a>
+  <ul class="nav-links">
+    <li><a href="#goal">Goal</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certs">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<div class="page">
+  <section class="hero" id="home">
+    <div>
+      <div class="hero-tag"><span class="hero-tag-dot"></span>Open to internships · 2025</div>
+      <h1 class="hero-name">Hi, I'm<br><em>Your Name</em></h1>
+      <p class="hero-sub">A marketing & business student passionate about brand strategy, consumer behaviour, and building campaigns that connect with real people.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+        <button class="btn-ghost" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">See my work</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-val">3rd</div><div class="hstat-label">Year student</div></div>
+        <div><div class="hstat-val">GPA</div><div class="hstat-label">Your score here</div></div>
+        <div><div class="hstat-val">4+</div><div class="hstat-label">Certs earned</div></div>
+      </div>
+    </div>
+    <div class="hero-avatar">YN</div>
+  </section>
+  <section id="goal">
+    <p class="sec-tag">Career goal</p>
+    <div class="goal-box">
+      <p class="goal-quote">"I want to grow in a team where I can turn ideas into impact — and learn from every campaign."</p>
+      <div class="goal-details">
+        <span class="goal-label">What I'm looking for</span>
+        <p>An internship where I can contribute to real marketing campaigns, develop my analytical skills, and learn from experienced professionals in a fast-paced environment.</p>
+        <span class="goal-label" style="margin-top:1.25rem">Industries I'm interested in</span>
+        <p>Consumer brands · Digital media · E-commerce · Communications</p>
+      </div>
+    </div>
+  </section>
+  <section id="about">
+    <p class="sec-tag">About me</p>
+    <h2 class="sec-title">Student. Learner.<br>Future marketer.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm currently in my <strong>third year of a Marketing & Business degree</strong>, where I've developed a strong foundation in consumer behaviour, digital strategy, and brand communications.</p>
+        <p>Though I don't have formal work experience yet, I've applied my skills through <strong>academic projects, competitions, and self-study</strong> — earning certifications and building real-world projects along the way.</p>
+        <p>I'm eager, fast to learn, and genuinely excited about the world of marketing. I'm looking for an internship where I can contribute from day one.</p>
+      </div>
+      <div>
+        <div class="edu-card">
+          <div class="edu-card-top">
+            <p class="edu-tag">Education</p>
+            <p class="edu-degree">Bachelor of Marketing & Business</p>
+            <p class="edu-uni">Your University Name · 2022 – Present</p>
+          </div>
+          <div class="edu-pills">
+            <span class="pill">Consumer Behaviour</span>
+            <span class="pill">Digital Marketing</span>
+            <span class="pill">Brand Strategy</span>
+            <span class="pill">Market Research</span>
+            <span class="pill">Business Analytics</span>
+            <span class="pill">Advertising</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="projects">
+    <p class="sec-tag">Academic projects</p>
+    <h2 class="sec-title">Work I've done<br>so far.</h2>
+    <div class="projects-grid">
+      <div class="proj-card wide">
+        <div>
+          <p class="proj-type">Capstone Project · 2024</p>
+          <h3 class="proj-title">Marketing strategy for a local F&B brand</h3>
+        </div>
+        <div>
+          <p class="proj-desc">Developed a full go-to-market strategy for a fictional café brand — including customer segmentation, competitor analysis, social media plan, and a 3-month content calendar. Presented to a panel of lecturers and industry guests.</p>
+          <div class="proj-tags"><span class="proj-tag">Brand Strategy</span><span class="proj-tag">Market Research</span><span class="proj-tag">Content Planning</span></div>
+          <p class="proj-outcome">Received highest grade in class · Replace with your real result</p>
+        </div>
+      </div>
+      <div class="proj-card">
+        <p class="proj-type">Group Assignment · 2024</p>
+        <h3 class="proj-title">Social media audit & growth plan</h3>
+        <p class="proj-desc">Audited an existing brand's Instagram and TikTok presence, identified gaps, and proposed a 30-day content plan with KPIs.</p>
+        <div class="proj-tags"><span class="proj-tag">Social Media</span><span class="proj-tag">Analytics</span></div>
+        <p class="proj-outcome">Replace with your real result</p>
+      </div>
+      <div class="proj-card">
+        <p class="proj-type">Self-initiated · 2023</p>
+        <h3 class="proj-title">Personal blog / content experiment</h3>
+        <p class="proj-desc">Started a blog or social media account to practice content creation and audience growth. Describe what you did and learned.</p>
+        <div class="proj-tags"><span class="proj-tag">Content Creation</span><span class="proj-tag">Copywriting</span></div>
+        <p class="proj-outcome">Replace or remove if not applicable</p>
+      </div>
+    </div>
+  </section>
+  <section id="skills">
+    <p class="sec-tag">Skills</p>
+    <h2 class="sec-title">What I bring<br>to the table.</h2>
+    <div class="skills-cols">
+      <div class="skill-group">
+        <p class="skill-group-title">Marketing</p>
+        <div class="skill-row"><span class="skill-row-name">Social media strategy</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div></div>
+        <div class="skill-row"><span class="skill-row-name">Content writing</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div></div>
+        <div class="skill-row"><span class="skill-row-name">Market research</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></div></div>
+        <div class="skill-row"><span class="skill-row-name">SEO basics</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></div></div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Tools</p>
+        <div class="skill-row"><span class="skill-row-name">Canva</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></div></div>
+        <div class="skill-row"><span class="skill-row-name">Google Analytics</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></div></div>
+        <div class="skill-row"><span class="skill-row-name">Microsoft Office</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div></div>
+        <div class="skill-row"><span class="skill-row-name">Meta Ads Manager</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-group-title">Language</p>
+        <div class="skill-row"><span class="skill-row-name">Vietnamese</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></div></div>
+        <div class="skill-row"><span class="skill-row-name">English</span><div class="skill-dots"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></div></div>
+      </div>
+    </div>
+    <div class="soft-grid">
+      <div class="soft-card">
+        <div class="soft-icon"><svg viewBox="0 0 16 16" fill="none" stroke="#c9a84c" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 2"/></svg></div>
+        <div><p class="soft-title">Fast learner</p><p class="soft-desc">I pick up new tools and concepts quickly and am always self-studying beyond my coursework.</p></div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon"><svg viewBox="0 0 16 16" fill="none" stroke="#c9a84c" stroke-width="1.5"><path d="M2 8h3l2-5 2 10 2-5 3 0"/></svg></div>
+        <div><p class="soft-title">Data-curious</p><p class="soft-desc">I enjoy digging into analytics and understanding what the numbers say about an audience.</p></div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon"><svg viewBox="0 0 16 16" fill="none" stroke="#c9a84c" stroke-width="1.5"><path d="M3 8c0-2.8 2.2-5 5-5s5 2.2 5 5-2.2 5-5 5"/><path d="M8 11v2M6 13h4"/></svg></div>
+        <div><p class="soft-title">Creative thinker</p><p class="soft-desc">I bring fresh ideas to campaigns and enjoy brainstorming concepts that stand out.</p></div>
+      </div>
+      <div class="soft-card">
+        <div class="soft-icon"><svg viewBox="0 0 16 16" fill="none" stroke="#c9a84c" stroke-width="1.5"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg></div>
+        <div><p class="soft-title">Organised & reliable</p><p class="soft-desc">I manage deadlines well, communicate clearly, and take ownership of my tasks.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="certs">
+    <p class="sec-tag">Certifications</p>
+    <h2 class="sec-title">How I keep<br>learning.</h2>
+    <div class="certs-grid">
+      <div class="cert-card"><span class="cert-issuer-badge">Google</span><p class="cert-name">Google Analytics Certification</p><p class="cert-sub">Skillshop · Verified</p><p class="cert-year">2024</p></div>
+      <div class="cert-card"><span class="cert-issuer-badge">Meta</span><p class="cert-name">Meta Digital Marketing Associate</p><p class="cert-sub">Meta Blueprint · Verified</p><p class="cert-year">2024</p></div>
+      <div class="cert-card"><span class="cert-issuer-badge">HubSpot</span><p class="cert-name">Inbound Marketing Certification</p><p class="cert-sub">HubSpot Academy · Verified</p><p class="cert-year">2023</p></div>
+      <div class="cert-card"><span class="cert-issuer-badge">Google</span><p class="cert-name">Google Ads Search Certification</p><p class="cert-sub">Skillshop · Verified</p><p class="cert-year">2023</p></div>
+      <div class="cert-card"><span class="cert-issuer-badge">Coursera</span><p class="cert-name">Marketing in a Digital World</p><p class="cert-sub">University of Illinois · Online</p><p class="cert-year">2023</p></div>
+      <div class="cert-card" style="display:flex;align-items:center;justify-content:center;color:var(--light);font-size:11px;letter-spacing:0.08em;border-style:dashed;border-color:var(--border)">+ Add yours here</div>
+    </div>
+  </section>
+  <section id="contact">
+    <p class="sec-tag">Contact</p>
+    <div class="contact-split">
+      <div>
+        <h2 class="sec-title">Let's talk<br>opportunities.</h2>
+        <p class="contact-intro">I'm actively looking for marketing internships in 2025. If you think I'd be a good fit for your team, I'd love to hear from you.</p>
+        <div class="contact-links">
+          <a href="#" class="clink"><span>your.email@example.com</span><span class="clink-arr">↗</span></a>
+          <a href="#" class="clink"><span>LinkedIn profile</span><span class="clink-arr">↗</span></a>
+          <a href="#" class="clink"><span>Download my CV</span><span class="clink-arr">↗</span></a>
+        </div>
+      </div>
+      <div class="cform">
+        <div><label class="flabel">Your name</label><input class="finput" type="text" placeholder="e.g. Nguyen Van A"></div>
+        <div><label class="flabel">Email</label><input class="finput" type="email" placeholder="your@company.com"></div>
+        <div><label class="flabel">Message</label><textarea class="ftextarea" placeholder="Tell me about the opportunity..."></textarea></div>
+        <button class="fsend">Send message →</button>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>© 2026 · Your Name · Marketing & Business Student</footer>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  })
+})
+</script>
+</body>
+</html>
